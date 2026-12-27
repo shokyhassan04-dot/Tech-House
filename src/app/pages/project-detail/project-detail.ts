@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -87,6 +88,8 @@ function parseMetricDisplay(raw: string): { prefix: string; target: number; deci
 @Component({
   selector: 'app-project-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './project-detail.css',
   imports: [
     RouterLink,
     RevealDirective,
@@ -1027,8 +1030,10 @@ export class ProjectDetailPage {
           const idx = tabs.findIndex((t) => t.id === this.activeTab());
           const btn = btns[idx >= 0 ? idx : 0];
           if (!btn) return;
-          this.indicatorLeft.set(btn.offsetLeft);
-          this.indicatorWidth.set(btn.offsetWidth);
+          const nextLeft = btn.offsetLeft;
+          const nextWidth = btn.offsetWidth;
+          this.indicatorLeft.set(nextLeft);
+          this.indicatorWidth.set(nextWidth);
         });
       };
 

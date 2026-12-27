@@ -1,13 +1,22 @@
 <app-header />
 
 <main
-  class="th-route-fade min-h-[60vh]"
-  [class.is-alt]="routeTick() % 2 === 1"
+  class="min-h-[100svh]"
+  [class.th-route-fade]="routeTick() > 1"
+  [class.is-alt]="routeTick() > 1 && routeTick() % 2 === 1"
 >
   <router-outlet />
 </main>
 
-<app-footer />
+@defer (on viewport; prefetch on idle) {
+  <app-footer />
+} @placeholder {
+  <div
+    class="min-h-[68rem] sm:min-h-[48rem] lg:min-h-[31rem]"
+    style="background-color: var(--ink); border-radius: 2.5rem 2.5rem 0 0;"
+    aria-hidden="true"
+  ></div>
+}
 
 <!-- Floating WhatsApp Pill -->
 <a

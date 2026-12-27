@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -90,6 +91,8 @@ function formatArabicMinutes(minutes: number): string {
 @Component({
   selector: 'app-article-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './article-detail.css',
   imports: [RouterLink, SafeImgComponent, DarkPageHeroComponent],
   template: `
     @if (article(); as activeArticle) {

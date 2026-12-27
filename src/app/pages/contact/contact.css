@@ -1,0 +1,511 @@
+/* ============================================================================
+   Contact Page Overlapping Info Cards (#/اتصل-بنا)
+   ============================================================================ */
+.ct-cards-section {
+  position: relative;
+  background-color: var(--bg);
+  padding: 4rem 0;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ct-cards-section {
+    padding: 3rem 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .ct-cards-section {
+    padding: 2.5rem 0;
+  }
+}
+
+.ct-cards-hex {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='110' viewBox='0 0 64 110'%3E%3Cpath d='M32 0L64 18.4V55.4L32 73.8L0 55.4V18.4ZM32 73.8V110' fill='none' stroke='%23E6E6E6' stroke-opacity='0.6' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 4rem 6.875rem;
+  -webkit-mask-image: radial-gradient(circle at top left, #000000, transparent 70%);
+  mask-image: radial-gradient(circle at top left, #000000, transparent 70%);
+}
+
+.ct-cards-container {
+  position: relative;
+  z-index: 2;
+}
+
+.ct-cards-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.ct-card-item {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 calc((100% - 2.5rem) / 3);
+  max-width: 22.5rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ct-card-item {
+    flex: 0 1 calc(50% - 0.625rem);
+    max-width: calc(50% - 0.625rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .ct-card-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
+
+.ct-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 13rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms),
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 80ms),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.ct-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms ease,
+    border-color 350ms ease;
+}
+
+.ct-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--ink);
+  transform: translateY(100%);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ct-card-circuit {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 8.5rem;
+  height: 4.5rem;
+  color: var(--border);
+  opacity: 0.75;
+  pointer-events: none;
+  z-index: 1;
+  transition: color 250ms ease, opacity 250ms ease;
+}
+
+.ct-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ct-card-icon-box {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background-color: rgba(237, 41, 36, 0.1);
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.ct-card-icon-box svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.ct-card-top-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ct-card-copy-wrap {
+  position: relative;
+  z-index: 3;
+}
+
+.ct-card-copy-btn {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    border-color 250ms ease,
+    color 250ms ease,
+    background-color 250ms ease;
+}
+
+.ct-card-copy-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.ct-card-copy-btn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.ct-copy-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--ok);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.ct-card-ghost {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  user-select: none;
+  transition: -webkit-text-stroke-color 250ms ease;
+}
+
+.ct-card-label {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--muted);
+  transition: color 250ms ease;
+}
+
+.ct-card-value {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.35rem;
+  margin-bottom: 1.15rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 250ms ease;
+}
+
+.ct-card-value.is-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+}
+
+.ct-card-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 250ms ease;
+}
+
+.ct-card-link {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.ct-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 1.5rem;
+}
+
+.ct-card-link:focus-visible {
+  outline: none;
+}
+
+.ct-card:has(.ct-card-link:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.ct-card-arrow-circle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background-color: var(--bg-soft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.ct-card-arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 250ms ease;
+}
+
+/* Focus-visible dark state on all devices + hover dark state on hover devices */
+.ct-card:has(.ct-card-link:focus-visible) {
+  border-color: var(--ink);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+}
+
+.ct-card:has(.ct-card-link:focus-visible)::before {
+  transform: translateY(0);
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-icon-box {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-ghost {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.2);
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-label {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-value,
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-link {
+  color: #ffffff;
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-footer {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-arrow-circle {
+  background-color: var(--brand);
+  color: #ffffff;
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-arrow {
+  transform: translateX(-4px);
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-copy-btn {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.ct-card:has(.ct-card-link:focus-visible) .ct-card-circuit {
+  color: rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: hover) {
+  .ct-card.is-revealed:hover {
+    border-color: var(--ink);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.16);
+  }
+
+  .ct-card.is-revealed:hover::before {
+    transform: translateY(0);
+  }
+
+  .ct-card.is-revealed:hover .ct-card-icon-box {
+    background-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .ct-card.is-revealed:hover .ct-card-ghost {
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .ct-card.is-revealed:hover .ct-card-label {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .ct-card.is-revealed:hover .ct-card-value,
+  .ct-card.is-revealed:hover .ct-card-link {
+    color: #ffffff;
+  }
+
+  .ct-card.is-revealed:hover .ct-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .ct-card.is-revealed:hover .ct-card-arrow-circle {
+    background-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .ct-card.is-revealed:hover .ct-card-arrow {
+    transform: translateX(-4px);
+  }
+
+  .ct-card.is-revealed:hover .ct-card-copy-btn {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  .ct-card.is-revealed:hover .ct-card-circuit {
+    color: rgba(255, 255, 255, 0.14);
+  }
+
+  .ct-card-copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+@media (hover: none) {
+  .ct-card::before {
+    transition: transform 150ms ease;
+  }
+
+  .ct-card:active {
+    border-color: var(--ink);
+  }
+
+  .ct-card:active::before {
+    transform: translateY(0);
+  }
+
+  .ct-card:active .ct-card-icon-box {
+    background-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .ct-card:active .ct-card-ghost {
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .ct-card:active .ct-card-label {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .ct-card:active .ct-card-value,
+  .ct-card:active .ct-card-link {
+    color: #ffffff;
+  }
+
+  .ct-card:active .ct-card-footer {
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+
+  .ct-card:active .ct-card-arrow-circle {
+    background-color: var(--brand);
+    color: #ffffff;
+  }
+
+  .ct-card:active .ct-card-copy-btn {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  .ct-card:active .ct-card-circuit {
+    color: rgba(255, 255, 255, 0.14);
+  }
+}
+
+.ct-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-card,
+  .ct-card.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ct-card::before,
+  .ct-card-circuit,
+  .ct-card-icon-box,
+  .ct-card-copy-btn,
+  .ct-card-ghost,
+  .ct-card-label,
+  .ct-card-value,
+  .ct-card-footer,
+  .ct-card-link,
+  .ct-card-arrow-circle,
+  .ct-card-arrow {
+    transition: none !important;
+  }
+
+  .ct-card.is-revealed:hover,
+  .ct-card:has(.ct-card-link:focus-visible) {
+    transform: none !important;
+  }
+
+  .ct-card.is-revealed:hover .ct-card-arrow,
+  .ct-card:has(.ct-card-link:focus-visible) .ct-card-arrow {
+    transform: none !important;
+  }
+}
+

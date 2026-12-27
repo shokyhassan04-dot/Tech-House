@@ -10,11 +10,11 @@ import { CONFIG } from '../../data/tech-house.data';
         <img
           [src]="src() || config.logo"
           alt="بيت التكنولوجيا - Technology House"
-          [attr.width]="imgWidth() ?? 130"
-          [attr.height]="imgHeight() ?? 168"
+          [attr.width]="imgWidth() ?? 114"
+          [attr.height]="imgHeight() ?? 148"
           [attr.loading]="priority() ? 'eager' : 'lazy'"
-          [attr.decoding]="priority() ? 'sync' : 'async'"
-          [attr.fetchpriority]="priority() ? 'high' : null"
+          decoding="async"
+          [attr.fetchpriority]="fetchpriority() ?? null"
           [class]="heightClass() + ' w-auto object-contain'"
           referrerpolicy="no-referrer"
           (error)="colorImgFailed.set(true)"
@@ -71,11 +71,11 @@ import { CONFIG } from '../../data/tech-house.data';
         <img
           [src]="src() || config.logoLight"
           alt="بيت التكنولوجيا - Technology House"
-          [attr.width]="imgWidth() ?? 422"
-          [attr.height]="imgHeight() ?? 120"
+          [attr.width]="imgWidth() ?? 270"
+          [attr.height]="imgHeight() ?? 77"
           [attr.loading]="priority() ? 'eager' : 'lazy'"
-          [attr.decoding]="priority() ? 'sync' : 'async'"
-          [attr.fetchpriority]="priority() ? 'high' : null"
+          decoding="async"
+          [attr.fetchpriority]="fetchpriority() ?? null"
           [class]="heightClass() + ' w-auto object-contain'"
           referrerpolicy="no-referrer"
           (error)="lightImgFailed.set(true)"
@@ -89,10 +89,10 @@ import { CONFIG } from '../../data/tech-house.data';
             <img
               [src]="config.logo"
               alt="بيت التكنولوجيا - Technology House"
-              width="130"
-              height="168"
+              width="114"
+              height="148"
               [attr.loading]="priority() ? 'eager' : 'lazy'"
-              [attr.decoding]="priority() ? 'sync' : 'async'"
+              decoding="async"
               [class]="heightClass() + ' w-auto object-contain'"
               referrerpolicy="no-referrer"
               (error)="colorImgFailed.set(true)"
@@ -151,6 +151,7 @@ export class BrandLogoComponent {
   readonly imgWidth = input<number | undefined>(undefined);
   readonly imgHeight = input<number | undefined>(undefined);
   readonly priority = input<boolean>(false);
+  readonly fetchpriority = input<'high' | 'low' | 'auto' | undefined>(undefined);
 
   protected readonly config = CONFIG;
   protected readonly colorImgFailed = signal(false);

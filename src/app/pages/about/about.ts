@@ -35,6 +35,8 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band';
       icon="house"
       centerImage="/assets/aistudio/TEH_V_2_e16b35a0.webp"
       centerImageAlt="بيت التكنولوجيا - Technology House"
+      [centerImageWidth]="99"
+      [centerImageHeight]="128"
       [satellites]="heroSatellites"
     />
 
@@ -58,7 +60,17 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band';
               class="overflow-hidden rounded-[1.25rem] border aspect-[4/3] bg-white"
               style="border-color: var(--border); box-shadow: var(--shadow-card);"
             >
-              <app-safe-img [src]="assets.about" alt="فريق العمل في بيت التكنولوجيا" />
+              <app-safe-img
+                [src]="assets.about"
+                srcset="/src/assets/images/about_tech_house_1796807306837-336w.webp 336w, /src/assets/images/about_tech_house_1796807306837-517w.webp 517w, /src/assets/images/about_tech_house_1796807306837-672w.webp 672w, /src/assets/images/about_tech_house_1796807306837.webp 840w"
+                sizes="(min-width: 1400px) 552px, (min-width: 1024px) 517px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+                alt="فريق العمل في بيت التكنولوجيا"
+                [width]="840"
+                [height]="627"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />
             </div>
           </div>
         </div>

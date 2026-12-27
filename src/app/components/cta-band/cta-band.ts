@@ -46,6 +46,7 @@ export interface CtaBandSecondaryButton {
           appReveal
           class="cta-band px-6 py-12 md:px-14 md:py-16 text-center text-white"
           [class.is-drawn]="inView()"
+          [class.is-offscreen]="isOffscreen()"
         >
           <!-- z=0: Base gradient -->
           <div class="cta-layer cta-layer-base" aria-hidden="true"></div>
@@ -438,6 +439,7 @@ export class CtaBandComponent {
   readonly secondaryClick = output<Event>();
 
   protected readonly inView = signal(false);
+  protected readonly isOffscreen = signal(false);
 
   constructor() {
     afterNextRender(() => {
@@ -457,14 +459,13 @@ export class CtaBandComponent {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.3) {
+            this.isOffscreen.set(!entry.isIntersecting);
+            if (!this.inView() && entry.isIntersecting && entry.intersectionRatio >= 0.3) {
               this.inView.set(true);
-              observer.disconnect();
-              break;
             }
           }
         },
-        { threshold: [0.3] },
+        { threshold: [0, 0.3], rootMargin: '80px 0px' },
       );
 
       observer.observe(el);

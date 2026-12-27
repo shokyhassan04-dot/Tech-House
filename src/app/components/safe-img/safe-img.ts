@@ -7,6 +7,8 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
     @if (!failed()) {
       <img
         [src]="src()"
+        [attr.srcset]="srcset() ?? null"
+        [attr.sizes]="sizes() ?? null"
         [alt]="alt()"
         [class]="imgClass()"
         [attr.width]="width() ?? null"
@@ -31,6 +33,8 @@ import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core
 })
 export class SafeImgComponent {
   readonly src = input.required<string>();
+  readonly srcset = input<string | undefined>(undefined);
+  readonly sizes = input<string | undefined>(undefined);
   readonly alt = input.required<string>();
   readonly imgClass = input<string>('w-full h-full object-cover');
   readonly width = input<number | undefined>(undefined);

@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -160,6 +161,8 @@ function buildCircuitGeometry(
 @Component({
   selector: 'app-dark-page-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './dark-page-hero.css',
   imports: [RouterLink],
   template: `
     <section
@@ -421,6 +424,9 @@ function buildCircuitGeometry(
                     <img
                       [src]="centerImage()"
                       [alt]="centerImageAlt()"
+                      [attr.width]="centerImageWidth() ?? null"
+                      [attr.height]="centerImageHeight() ?? null"
+                      decoding="async"
                       referrerpolicy="no-referrer"
                     />
                   } @else {
@@ -774,6 +780,8 @@ export class DarkPageHeroComponent {
   readonly icon = input<DarkHeroIcon>('house');
   readonly centerImage = input<string>('');
   readonly centerImageAlt = input<string>('');
+  readonly centerImageWidth = input<number | undefined>(undefined);
+  readonly centerImageHeight = input<number | undefined>(undefined);
   readonly satellites = input<DarkHeroSatellite[]>([]);
   readonly artMode = input<'auto' | 'constellation-6'>('auto');
 
@@ -911,10 +919,14 @@ export class DarkPageHeroComponent {
       const stage = this.artStageEl()?.nativeElement;
       if (!stage) return;
 
-      const w = stage.clientWidth;
-      if (w > 0) this.stageWidth.set(w);
-
-      if (typeof ResizeObserver === 'undefined') return;
+      if (typeof ResizeObserver === 'undefined') {
+        const raf = requestAnimationFrame(() => {
+          const w = stage.clientWidth;
+          if (w > 0) this.stageWidth.set(w);
+        });
+        onCleanup(() => cancelAnimationFrame(raf));
+        return;
+      }
       const ro = new ResizeObserver((entries) => {
         for (const entry of entries) {
           const nw = entry.contentRect.width;

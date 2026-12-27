@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   computed,
   effect,
   inject,
@@ -40,6 +41,8 @@ const ALLOWED_CV_EXTENSIONS = ['.pdf', '.doc', '.docx'];
 @Component({
   selector: 'app-careers-apply-drawer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './careers-apply-drawer.css',
   imports: [ReactiveFormsModule],
   host: {
     '(window:keydown)': 'onWindowKeydown($event)',

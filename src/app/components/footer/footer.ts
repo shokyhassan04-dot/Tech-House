@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   inject,
   signal,
@@ -18,11 +19,14 @@ interface FooterStat {
   id: string;
   target: number;
   label: string;
+  minWidth: string;
 }
 
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './footer.css',
   imports: [RouterLink, BrandLogoComponent],
   template: `
     <footer
@@ -100,7 +104,12 @@ interface FooterStat {
               class="th-footer__logo-link"
               aria-label="بيت التكنولوجيا - الرئيسية"
             >
-              <app-brand-logo variant="light" heightClass="h-auto" />
+              <app-brand-logo
+                variant="light"
+                [imgWidth]="270"
+                [imgHeight]="77"
+                heightClass="h-auto"
+              />
             </a>
 
             <p class="th-footer__tagline">
@@ -111,7 +120,7 @@ interface FooterStat {
           <div class="th-footer__stats" aria-label="أرقام بيت التكنولوجيا">
             @for (stat of stats; track stat.id; let idx = $index) {
               <div class="th-footer__stat">
-                <span class="th-footer__stat-num" dir="ltr">
+                <span class="th-footer__stat-num" dir="ltr" [style.min-width]="stat.minWidth">
                   {{ statValues()[idx] }}
                 </span>
                 <span class="th-footer__stat-label">{{ stat.label }}</span>
@@ -342,9 +351,9 @@ export class FooterComponent {
   protected readonly config = CONFIG;
   protected readonly services = SERVICES;
   protected readonly stats: FooterStat[] = [
-    { id: 'years', target: 9, label: 'سنوات خبرة' },
-    { id: 'clients', target: 20, label: 'عملاء سعداء' },
-    { id: 'solutions', target: 100, label: 'حلول مبتكرة' },
+    { id: 'years', target: 9, label: 'سنوات خبرة', minWidth: '1ch' },
+    { id: 'clients', target: 20, label: 'عملاء سعداء', minWidth: '2ch' },
+    { id: 'solutions', target: 100, label: 'حلول مبتكرة', minWidth: '3ch' },
   ];
 
   protected readonly statValues = signal<number[]>([9, 20, 100]);

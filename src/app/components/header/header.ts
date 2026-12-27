@@ -44,8 +44,8 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo';
           <app-brand-logo
             variant="color"
             heightClass="h-[3rem] sm:h-[3.5rem]"
-            [imgWidth]="130"
-            [imgHeight]="168"
+            [imgWidth]="114"
+            [imgHeight]="148"
             [priority]="true"
           />
         </a>

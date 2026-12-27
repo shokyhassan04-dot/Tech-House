@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -53,6 +54,8 @@ function buildWordDelays(wordCount: number): number[] {
 @Component({
   selector: 'app-testimonials-deck',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './testimonials-deck.css',
   host: {
     '(keydown)': 'onKeydown($event)',
   },

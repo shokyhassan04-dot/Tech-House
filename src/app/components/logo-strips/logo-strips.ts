@@ -24,6 +24,7 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
       class="logo-section"
       [class.th-tech-band]="patterned()"
       [class.th-tech-band--partners]="patterned()"
+      [class.is-offscreen]="isOffscreen()"
     >
       @if (patterned()) {
         <div class="th-tech-band__hex" aria-hidden="true"></div>
@@ -111,7 +112,7 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
               <div class="clients-marquee-wrap" aria-label="شركاؤنا">
                 <div class="clients-marquee-track partners-marquee-track">
                   @for (seq of [0, 1]; track seq) {
-                    <div
+                    <ul
                       class="clients-marquee-group"
                       [class.clients-marquee-dup]="seq === 1"
                       [attr.role]="seq === 0 ? 'list' : null"
@@ -119,37 +120,33 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
                     >
                       @for (rep of [0, 1, 2]; track rep) {
                         @for (logo of partnerItems; track logo.src; let idx = $index) {
-                          @if (!failedMap()['p-' + idx]) {
-                            <img
-                              class="clients-marquee-logo"
-                              [class.clients-marquee-dup]="rep > 0"
-                              [attr.role]="seq === 0 && rep === 0 ? 'listitem' : null"
-                              [attr.tabindex]="seq === 0 && rep === 0 ? 0 : -1"
-                              [attr.aria-hidden]="seq === 0 && rep === 0 ? null : 'true'"
-                              [src]="logo.src"
-                              [alt]="seq === 0 && rep === 0 ? logo.alt : ''"
-                              [attr.aria-label]="seq === 0 && rep === 0 ? logo.alt : null"
-                              width="500"
-                              height="500"
-                              loading="lazy"
-                              decoding="async"
-                              referrerpolicy="no-referrer"
-                              (error)="markFailed('p-' + idx)"
-                            />
-                          } @else {
-                            <span
-                              class="clients-marquee-fallback"
-                              [class.clients-marquee-dup]="rep > 0"
-                              [attr.role]="seq === 0 && rep === 0 ? 'listitem' : null"
-                              [attr.tabindex]="seq === 0 && rep === 0 ? 0 : -1"
-                              [attr.aria-hidden]="seq === 0 && rep === 0 ? null : 'true'"
-                            >
-                              {{ logo.alt }}
-                            </span>
-                          }
+                          <li
+                            class="clients-marquee-item"
+                            [class.clients-marquee-dup]="rep > 0"
+                            [attr.aria-hidden]="seq === 0 && rep === 0 ? null : 'true'"
+                          >
+                            @if (!failedMap()['p-' + idx]) {
+                              <img
+                                class="clients-marquee-logo"
+                                [src]="logo.src"
+                                [alt]="seq === 0 && rep === 0 ? logo.alt : ''"
+                                [attr.aria-hidden]="seq === 0 && rep === 0 ? null : 'true'"
+                                width="500"
+                                height="500"
+                                loading="lazy"
+                                decoding="async"
+                                referrerpolicy="no-referrer"
+                                (error)="markFailed('p-' + idx)"
+                              />
+                            } @else {
+                              <span class="clients-marquee-fallback">
+                                {{ logo.alt }}
+                              </span>
+                            }
+                          </li>
                         }
                       }
-                    </div>
+                    </ul>
                   }
                 </div>
               </div>
@@ -183,39 +180,38 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
               <div class="clients-marquee-wrap" aria-label="عملاؤنا">
                 <div class="clients-marquee-track">
                   @for (seq of [0, 1]; track seq) {
-                    <div
+                    <ul
                       class="clients-marquee-group"
                       [class.clients-marquee-dup]="seq === 1"
                       [attr.role]="seq === 0 ? 'list' : null"
                       [attr.aria-hidden]="seq === 1 ? 'true' : null"
                     >
                       @for (logo of clientItems; track logo.src; let idx = $index) {
-                        @if (!failedMap()['c-' + idx]) {
-                          <img
-                            class="clients-marquee-logo"
-                            [attr.role]="seq === 0 ? 'listitem' : null"
-                            [attr.tabindex]="seq === 0 ? 0 : -1"
-                            [src]="logo.src"
-                            [alt]="seq === 0 ? logo.alt : ''"
-                            [attr.aria-label]="seq === 0 ? logo.alt : null"
-                            width="160"
-                            height="160"
-                            loading="lazy"
-                            decoding="async"
-                            referrerpolicy="no-referrer"
-                            (error)="markFailed('c-' + idx)"
-                          />
-                        } @else {
-                          <span
-                            class="clients-marquee-fallback"
-                            [attr.role]="seq === 0 ? 'listitem' : null"
-                            [attr.tabindex]="seq === 0 ? 0 : -1"
-                          >
-                            {{ logo.alt }}
-                          </span>
-                        }
+                        <li
+                          class="clients-marquee-item"
+                          [attr.aria-hidden]="seq === 1 ? 'true' : null"
+                        >
+                          @if (!failedMap()['c-' + idx]) {
+                            <img
+                              class="clients-marquee-logo"
+                              [src]="logo.src"
+                              [alt]="seq === 0 ? logo.alt : ''"
+                              [attr.aria-hidden]="seq === 1 ? 'true' : null"
+                              width="160"
+                              height="160"
+                              loading="lazy"
+                              decoding="async"
+                              referrerpolicy="no-referrer"
+                              (error)="markFailed('c-' + idx)"
+                            />
+                          } @else {
+                            <span class="clients-marquee-fallback">
+                              {{ logo.alt }}
+                            </span>
+                          }
+                        </li>
                       }
-                    </div>
+                    </ul>
                   }
                 </div>
               </div>
@@ -247,6 +243,7 @@ export class LogoStripsComponent {
 
   private readonly platformId = inject(PLATFORM_ID);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly hostEl = inject(ElementRef<HTMLElement>);
   private readonly logoGrids = viewChildren<ElementRef<HTMLElement>>('logoGrid');
 
   protected readonly partnerItems = CONFIG.partnerLogos;
@@ -255,12 +252,28 @@ export class LogoStripsComponent {
   protected readonly hasClientLogos = CONFIG.clientLogos.length > 0;
   protected readonly placeholders = PLACEHOLDER_LOGOS;
   protected readonly failedMap = signal<Record<string, boolean>>({});
+  protected readonly isOffscreen = signal(false);
 
   private timers: ReturnType<typeof setTimeout>[] = [];
 
   constructor() {
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
+
+      // Pause infinite marquee CSS animations when off-screen
+      if (typeof IntersectionObserver !== 'undefined') {
+        const hostObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              this.isOffscreen.set(!entry.isIntersecting);
+            }
+          },
+          { rootMargin: '120px 0px' },
+        );
+        hostObserver.observe(this.hostEl.nativeElement);
+        this.destroyRef.onDestroy(() => hostObserver.disconnect());
+      }
+
       const grids = this.logoGrids();
       if (!grids.length) return;
 

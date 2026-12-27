@@ -49,14 +49,46 @@ function lazyPage<T>(loader: () => Promise<T>): () => Promise<T> {
   };
 }
 
+const ABOUT_LCP_PRELOAD = {
+  srcset:
+    '/src/assets/images/about_tech_house_1796807306837-336w.webp 336w, /src/assets/images/about_tech_house_1796807306837-517w.webp 517w, /src/assets/images/about_tech_house_1796807306837-672w.webp 672w, /src/assets/images/about_tech_house_1796807306837.webp 840w',
+  sizes:
+    '(min-width: 1400px) 552px, (min-width: 1024px) 517px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)',
+};
+
+function preloadLcpImage(config?: { srcset: string; sizes: string }): () => true {
+  return () => {
+    if (typeof document !== 'undefined') {
+      const existing = document.getElementById('th-lcp-preload') as HTMLLinkElement | null;
+      if (!config) {
+        existing?.remove();
+      } else {
+        const link = existing ?? document.createElement('link');
+        link.id = 'th-lcp-preload';
+        link.rel = 'preload';
+        link.as = 'image';
+        link.setAttribute('imagesrcset', config.srcset);
+        link.setAttribute('imagesizes', config.sizes);
+        link.setAttribute('fetchpriority', 'high');
+        if (!existing) {
+          document.head.appendChild(link);
+        }
+      }
+    }
+    return true;
+  };
+}
+
 export const routes: Routes = [
   {
     path: '',
     component: HomePage,
+    canActivate: [preloadLcpImage()],
     title: 'افضل شركة تسويق رقمي في السعودية | بيت التكنولوجيا',
   },
   {
     path: 'من-نحن',
+    canActivate: [preloadLcpImage(ABOUT_LCP_PRELOAD)],
     loadComponent: lazyPage(() => import('./pages/about/about').then((m) => m.AboutPage)),
     title: 'من نحن | بيت التكنولوجيا',
   },

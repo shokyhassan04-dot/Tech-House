@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   inject,
@@ -38,6 +39,8 @@ interface FilterTabItem {
 @Component({
   selector: 'app-careers-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './careers.css',
   imports: [RouterLink, CtaBandComponent, EditorialSectionHeaderComponent, DarkPageHeroComponent, CareersApplyDrawerComponent],
   template: `
     <!-- 1. Shared Dark Page Hero -->

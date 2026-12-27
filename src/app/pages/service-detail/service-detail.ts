@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -73,6 +74,8 @@ const DEFAULT_PROCESS_STEPS: ServiceProcessStep[] = [
 @Component({
   selector: 'app-service-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './service-detail.css',
   imports: [RouterLink, ReactiveFormsModule, DarkPageHeroComponent, ServiceCardComponent, CtaBandComponent],
   template: `
     @if (service(); as activeService) {
@@ -1273,30 +1276,40 @@ export class ServiceDetailPage {
       return;
     }
 
-    const listStyle = getComputedStyle(listEl);
-    const rowGap = parseFloat(listStyle.rowGap || listStyle.gap || '0') || 0;
-    let collapsedTotal = Math.max(0, itemEls.length - 1) * rowGap;
-    let maxAnswerHeight = 0;
+    const runMeasure = () => {
+      const listStyle = getComputedStyle(listEl);
+      const rowGap = parseFloat(listStyle.rowGap || listStyle.gap || '0') || 0;
+      const itemMetrics = itemEls.map((itemEl) => {
+        const summaryEl = itemEl.querySelector<HTMLElement>('.sd-faq-summary');
+        const answerEl = itemEl.querySelector<HTMLElement>('.sd-faq-answer');
+        const itemStyle = getComputedStyle(itemEl);
+        return {
+          borderY:
+            (parseFloat(itemStyle.borderTopWidth || '0') || 0) +
+            (parseFloat(itemStyle.borderBottomWidth || '0') || 0),
+          summaryHeight: summaryEl ? summaryEl.offsetHeight : 0,
+          answerHeight: answerEl ? answerEl.scrollHeight : 0,
+        };
+      });
 
-    for (const itemEl of itemEls) {
-      const summaryEl = itemEl.querySelector<HTMLElement>('.sd-faq-summary');
-      const answerEl = itemEl.querySelector<HTMLElement>('.sd-faq-answer');
-      const itemStyle = getComputedStyle(itemEl);
-      const borderY =
-        (parseFloat(itemStyle.borderTopWidth || '0') || 0) +
-        (parseFloat(itemStyle.borderBottomWidth || '0') || 0);
-
-      const summaryHeight = summaryEl ? summaryEl.offsetHeight : 0;
-      collapsedTotal += summaryHeight + borderY;
-
-      const answerHeight = answerEl ? answerEl.scrollHeight : 0;
-      if (answerHeight > maxAnswerHeight) {
-        maxAnswerHeight = answerHeight;
+      let collapsedTotal = Math.max(0, itemMetrics.length - 1) * rowGap;
+      let maxAnswerHeight = 0;
+      for (const m of itemMetrics) {
+        collapsedTotal += m.summaryHeight + m.borderY;
+        if (m.answerHeight > maxAnswerHeight) {
+          maxAnswerHeight = m.answerHeight;
+        }
       }
-    }
 
-    const reserved = Math.ceil(collapsedTotal + maxAnswerHeight);
-    this.faqListMinHeight.set(reserved > 0 ? reserved : null);
+      const reserved = Math.ceil(collapsedTotal + maxAnswerHeight);
+      this.faqListMinHeight.set(reserved > 0 ? reserved : null);
+    };
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(runMeasure);
+    } else {
+      runMeasure();
+    }
   }
 
   private prefersReducedMotion(): boolean {

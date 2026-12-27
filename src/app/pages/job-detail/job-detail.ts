@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -62,6 +63,8 @@ const DEFAULT_SITE_OG_TITLE = 'افضل شركة تسويق رقمي في الس
 @Component({
   selector: 'app-job-detail-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './job-detail.css',
   imports: [RouterLink, ReactiveFormsModule, CtaBandComponent, DarkPageHeroComponent, CareersApplyDrawerComponent],
   template: `
     @if (job(); as activeJob) {

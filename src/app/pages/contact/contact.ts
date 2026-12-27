@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   inject,
   signal,
@@ -37,6 +38,8 @@ interface ContactCardItem {
 @Component({
   selector: 'app-contact-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './contact.css',
   imports: [DarkPageHeroComponent, ContactSectionComponent],
   template: `
     <app-dark-page-hero

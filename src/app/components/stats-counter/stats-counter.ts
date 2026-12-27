@@ -21,7 +21,7 @@ import { CONFIG } from '../../data/tech-house.data';
         class="rounded-2xl border bg-white p-3 sm:p-5 flex flex-col items-start gap-1 text-right min-w-0"
         style="border-color: var(--border); box-shadow: var(--shadow-card);"
       >
-        <span class="text-xl sm:text-3xl font-bold tabular-nums w-fit text-right" style="color: var(--brand);" dir="ltr">
+        <span class="text-xl sm:text-3xl font-bold tabular-nums min-w-[4ch] text-right" style="color: var(--brand);" dir="ltr">
           {{ projectsCount() }}+
         </span>
         <span class="th-small font-semibold leading-snug" style="color: var(--ink);">مشاريع قيد التنفيذ</span>
@@ -31,7 +31,7 @@ import { CONFIG } from '../../data/tech-house.data';
         class="rounded-2xl border bg-white p-3 sm:p-5 flex flex-col items-start gap-1 text-right min-w-0"
         style="border-color: var(--border); box-shadow: var(--shadow-card);"
       >
-        <span class="text-xl sm:text-3xl font-bold tabular-nums w-fit text-right" style="color: var(--brand);" dir="ltr">
+        <span class="text-xl sm:text-3xl font-bold tabular-nums min-w-[3ch] text-right" style="color: var(--brand);" dir="ltr">
           {{ clientsCount() }}+
         </span>
         <span class="th-small font-semibold leading-snug" style="color: var(--ink);">عملاء سعداء</span>
@@ -41,7 +41,7 @@ import { CONFIG } from '../../data/tech-house.data';
         class="rounded-2xl border bg-white p-3 sm:p-5 flex flex-col items-start gap-1 text-right min-w-0"
         style="border-color: var(--border); box-shadow: var(--shadow-card);"
       >
-        <span class="text-xl sm:text-3xl font-bold tabular-nums w-fit text-right" style="color: var(--brand);" dir="ltr">
+        <span class="text-xl sm:text-3xl font-bold tabular-nums min-w-[3ch] text-right" style="color: var(--brand);" dir="ltr">
           {{ solutionsCount() }}+
         </span>
         <span class="th-small font-semibold leading-snug" style="color: var(--ink);">حلول مبتكرة</span>
