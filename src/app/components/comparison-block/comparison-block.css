@@ -1,0 +1,149 @@
+/* 8. Comparison Table (Editorial Variant) */
+.srv-comp-section {
+  background-color: var(--bg);
+  padding: 4.5rem 0 5rem;
+}
+
+@media (max-width: 639px) {
+  .srv-comp-section {
+    padding: 3.5rem 0 4rem;
+  }
+}
+
+.srv-comp-card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.srv-comp-scroll {
+  overflow-x: auto;
+}
+
+.srv-comp-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.srv-comp-head-row {
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.srv-comp-th {
+  padding: 1.1rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.srv-comp-th.is-head {
+  background-color: var(--bg-soft);
+  color: var(--ink);
+}
+
+.srv-comp-th-brand {
+  background-color: var(--ink);
+  color: #ffffff;
+  border-top: 3px solid var(--brand);
+}
+
+.srv-comp-th-muted {
+  background-color: var(--bg-soft);
+  color: var(--muted);
+}
+
+.srv-comp-row {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 150ms ease;
+}
+
+.srv-comp-row:last-child {
+  border-bottom: none;
+}
+
+@media (hover: hover) {
+  .srv-comp-row:hover {
+    background-color: var(--bg-soft);
+  }
+}
+
+.srv-comp-cell {
+  padding: 1.1rem 1.5rem;
+  font-size: 0.9375rem;
+  vertical-align: top;
+}
+
+.srv-comp-label-col {
+  font-weight: 600;
+  color: var(--ink);
+  background-color: inherit;
+}
+
+.srv-comp-tech-col {
+  background-color: rgba(237, 41, 36, 0.04);
+  color: var(--ink);
+}
+
+.srv-comp-agency-col {
+  color: var(--muted);
+}
+
+.srv-comp-cell-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.srv-comp-badge {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.srv-comp-badge.is-ok {
+  background-color: rgba(31, 157, 85, 0.12);
+  color: var(--ok);
+}
+
+.srv-comp-badge.is-bad {
+  background-color: var(--bg-soft);
+  color: var(--bad);
+}
+
+.srv-comp-tech-text {
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.srv-comp-agency-text {
+  line-height: 1.65;
+}
+
+@media (max-width: 639px) {
+  .srv-comp-sticky-col {
+    position: sticky;
+    right: 0;
+    z-index: 2;
+    background-color: var(--bg);
+    box-shadow: -6px 0 12px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  .srv-comp-th.srv-comp-sticky-col.is-head {
+    background-color: var(--bg);
+  }
+}
+

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, signal } from '@angular/core';
 import { CONFIG } from '../../data/tech-house.data';
 
 interface CalendarCell {
@@ -35,6 +35,8 @@ const CALENDAR_CELLS: CalendarCell[] = [
 @Component({
   selector: 'app-hero-stage',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './hero-stage.css',
   template: `
     <div class="hero-stage-outer">
       <!-- Soft --brand radial glow at 8% opacity -->

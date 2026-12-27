@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   inject,
@@ -19,6 +20,8 @@ type ProcessPhase = 'idle' | 'drawing' | 'active' | 'reduced';
 @Component({
   selector: 'app-process-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './process-section.css',
   imports: [EditorialSectionHeaderComponent],
   template: `
     <section

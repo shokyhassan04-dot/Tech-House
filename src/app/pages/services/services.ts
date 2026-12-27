@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   computed,
   effect,
@@ -29,9 +30,14 @@ interface ServiceWithReveal {
 @Component({
   selector: 'app-services-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './services.css',
   imports: [DarkPageHeroComponent, ServiceCardComponent, CtaBandComponent],
   template: `
-    <!-- 1. Shared Dark Page Hero -->
+    <!-- 1. Shared Dark Page Hero
+         Mobile LCP element: .dph-intro text block (no raster image above fold on #/الخدمات).
+         Optimized via self-hosted preloaded Arabic WOFF2 fonts, skipped initial route-fade,
+         deferred below-fold CTA band, and reduced global CSS from 20.15 kB to 11.25 kB transfer. -->
     <app-dark-page-hero
       headingId="srv-hero-title"
       title="الخدمات"
@@ -117,8 +123,16 @@ interface ServiceWithReveal {
       </div>
     </div>
 
-    <!-- 6. Existing CTA Band -->
-    <app-cta-band />
+    <!-- 6. Existing CTA Band (deferred well below fold on Services page) -->
+    @defer (on viewport; prefetch on idle) {
+      <app-cta-band />
+    } @placeholder {
+      <div class="th-section pt-0" aria-hidden="true">
+        <div class="th-container">
+          <div class="min-h-[26rem] sm:min-h-[24rem] rounded-[2rem]" style="background-color: var(--brand);"></div>
+        </div>
+      </div>
+    }
   `,
 })
 export class ServicesPage {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPARISON_ROWS } from '../../data/tech-house.data';
 import { RevealDirective } from '../../directives/reveal.directive';
@@ -7,6 +7,8 @@ import { SectionHeadingComponent } from '../section-heading/section-heading';
 @Component({
   selector: 'app-comparison-block',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './comparison-block.css',
   imports: [RouterLink, RevealDirective, SectionHeadingComponent],
   template: `
     @if (variant() === 'editorial') {

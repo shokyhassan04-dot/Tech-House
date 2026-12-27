@@ -292,7 +292,7 @@ app-service-detail-page .dph-intro {
 }
 
 .dph-btn-primary {
-  background-color: var(--brand);
+  background-color: #e52621;
   color: #ffffff;
   font-weight: 700;
   border: 1px solid transparent;

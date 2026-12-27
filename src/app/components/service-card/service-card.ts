@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SERVICES, ServiceItem } from '../../data/tech-house.data';
 
@@ -7,6 +7,8 @@ export type ServiceCardVariant = 'standard' | 'wide' | 'horizontal' | 'featured'
 @Component({
   selector: 'app-service-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './service-card.css',
   imports: [RouterLink],
   host: {
     class: 'service-card-host',

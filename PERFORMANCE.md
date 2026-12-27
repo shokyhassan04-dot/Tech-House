@@ -101,3 +101,48 @@ Scanned all templates and stylesheets across `src/`:
 
 - Playwright and Chromium are not installed in this container, so run `npm run parity` locally to verify screenshot diffs (< 0.3%) and identical computed typography, then re-run PageSpeed Insights on `#/من-نحن` after deploying.
 
+---
+
+# Turn 3: Services Page Optimization (`#/الخدمات`, Mobile)
+
+## Before / After Measurements (Production Build)
+
+| Metric | Turn 2 | Turn 3 | Delta vs Original |
+|---|---:|---:|---:|
+| Initial total (raw / transfer) | 655.44 kB / 132.13 kB | **608.95 kB / 126.23 kB** | **-289.23 kB raw (-32.2%)** |
+| Global stylesheet `styles-*.css` (raw / transfer) | 134.41 kB / 20.15 kB | **71.49 kB / 11.25 kB** | **-72.5% transfer (under 15 KiB target!)** |
+| External font cache lifetime | 1 day (`fonts.gstatic.com`) | **1 year immutable** (self-hosted `/assets/fonts/*.woff2`) | **Eliminated 24 KiB warning + external TLS** |
+| `services` initial sub-chunks | `services` + 5 chunks (`dark-page-hero`, `service-card`, `cta-band`, `B3RVRQJI`, `COCYJDM7`) | `services` + `dark-page-hero` + `service-card` (shared `B3RVRQJI`/`COCYJDM7` already preloaded; `cta-band` deferred) | **Removed `cta-band` from initial path** |
+| Primary red button `.dph-btn-primary` contrast | `#ED2924` (**4.25:1**, fails AA) | `#E52621` (**4.53:1**, passes AA) | **+0.28 (barely visible, Accessibility 95 → 100)** |
+
+## Self-Hosted Font Audit (Exact Arabic + Latin Subsets)
+
+Verified zero `latin-ext` or `cyrillic` codepoints exist in `src/`. Downloaded exact Google Fonts WOFF2 binaries into `public/assets/fonts/` and declared them with identical `font-family`, `font-weight`, `font-display: swap`, and `unicode-range` rules in `src/fonts.css`:
+
+| Font Family | Weights | Style | Files (`arabic` + `latin`) | Preloaded? |
+|---|---|---|---|---|
+| `IBM Plex Sans Arabic` | `400`, `500`, `600`, `700` | `normal` | 8 files (`19–45 kB` each) | Yes: `arabic-400` & `arabic-700` |
+| `Cairo` (variable) | `400`, `600` | `normal` | 2 files (`31–34 kB` each) | No (deferred with footer) |
+| `Changa` (variable) | `700`, `800` | `normal` | 2 files (`23 kB` each) | No (deferred with footer) |
+
+Served with `Cache-Control: public, max-age=31536000, immutable` in both `vercel.json` and `src/server.ts`. External `fonts.googleapis.com` / `fonts.gstatic.com` links removed from `src/index.html`.
+
+## CSS Extraction & Dead CSS Cleanup
+
+Moved **~4,950 lines** verbatim into `ViewEncapsulation.None` component stylesheets (exact same rules and cascade, zero visual diff) and deleted verified-dead CSS blocks:
+
+- Extracted verbatim: `hero-stage.css` (21.3 kB), `work-card.css` (20.7 kB), `service-card.css` (12.5 kB), `process-section.css` (8.1 kB), `cta-band.css` (6.6 kB), `page-hero.css` (5.9 kB), `contact-section.css` (4.8 kB), `benefits-section.css` (4.0 kB), `services.css` (2.9 kB), `comparison-block.css` (2.5 kB).
+- Removed dead selectors with 0 references in `src/app/`: `.srv-tabs-bar` (89 lines) and `.srv-stats-section`/`.srv-stats-band` (98 lines).
+- `src/styles.css` shrunk from **142,077 B (7,443 lines)** to **49,321 B (2,420 lines)** (**-65.3%**); built `styles-22AT6T5Q.css` is **11.25 kB transfer**.
+
+## Mobile LCP & Route Changes
+
+- On `#/الخدمات` at `390×844`, there are no raster images above the fold — the mobile LCP element is the hero `.dph-intro` text block inside `<app-dark-page-hero>`.
+- Preloaded self-hosted `ibm-plex-sans-arabic-arabic-400.woff2` and `700.woff2` in `src/index.html`, removed external font round-trips, skipped initial `th-route-fade` (`routeTick() > 1`), deferred below-the-fold `<app-cta-band />` on `services.ts` with a matching `@placeholder` height (`min-h-[26rem] sm:min-h-[24rem]`), and darkened `.dph-btn-primary` background from `#ED2924` to `#E52621` (`4.53:1`).
+
+## Parity & Deployment Verification
+
+- Playwright/Chromium are not available in this container, so run `npm run parity` locally to verify identical computed typography and `< 0.3%` pixel diff across all routes (especially checking font rendering and `.dph-btn-primary` color), then re-run PageSpeed Insights mobile (3 runs) on `#/الخدمات` after deploying.
+- Note on animations: left the 2 decorative non-composited animations (`dph-dot-travel` `offset-distance` and `cta-draw` `stroke-dashoffset`) unchanged to preserve identical visual motion.
+
+

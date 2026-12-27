@@ -1,0 +1,324 @@
+/* ============================================================================
+   Shared Light Inner Page Hero (.page-hero)
+   ============================================================================ */
+.page-hero {
+  background-color: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: calc(var(--header-space) + 4rem) 0 3.5rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page-hero {
+    padding: calc(var(--header-space) + 3rem) 0 2.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .page-hero {
+    padding: calc(var(--header-space) + 2.25rem) 0 2rem;
+  }
+}
+
+.page-hero-inner {
+  max-width: 56rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+}
+
+@keyframes page-hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-hero.is-animating .page-hero-enter {
+  animation: page-hero-fade-up 400ms cubic-bezier(0.22, 1, 0.36, 1) var(--ph-delay, 0ms) both;
+}
+
+.page-hero-nav {
+  max-width: 100%;
+}
+
+.page-hero-breadcrumb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 100%;
+}
+
+.page-hero-crumb-item {
+  flex-shrink: 0;
+}
+
+.page-hero-crumb-link {
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.page-hero-crumb-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.page-hero-crumb-sep {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.page-hero-crumb-current {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 639px) {
+  .page-hero-breadcrumb {
+    flex-wrap: nowrap;
+  }
+
+  .page-hero-crumb-current {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.page-hero-pill-wrap {
+  margin-top: 1.25rem;
+  display: flex;
+}
+
+.page-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(237, 41, 36, 0.08);
+  color: var(--brand);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+}
+
+.page-hero-pill-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background-color: var(--brand);
+  flex-shrink: 0;
+}
+
+.page-hero-title {
+  margin-top: 1.5rem;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  unicode-bidi: plaintext;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.page-hero-title.has-pill {
+  margin-top: 1rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .page-hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .page-hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+.page-hero-intro {
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 46rem;
+}
+
+@media (max-width: 639px) {
+  .page-hero-intro {
+    font-size: 1.0625rem;
+  }
+}
+
+.page-hero-tagline {
+  margin-top: 0.625rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--muted);
+  max-width: 46rem;
+}
+
+.page-hero-actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.page-hero-btn .th-arrow {
+  transition: transform 150ms ease;
+}
+
+.page-hero-btn:hover .th-arrow {
+  transform: translateX(-4px);
+}
+
+.page-hero-btn-primary {
+  background-color: var(--brand);
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.page-hero-btn-primary:hover {
+  background-color: var(--brand-dark);
+}
+
+.page-hero-btn-outline {
+  background-color: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid var(--ink);
+}
+
+.page-hero-btn-outline:hover {
+  background-color: var(--ink);
+  color: #ffffff;
+}
+
+@media (max-width: 639px) {
+  .page-hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .page-hero-btn {
+    width: 100%;
+  }
+}
+
+.page-hero-meta {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.page-hero-meta-label {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.page-hero-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+}
+
+.page-hero-meta-sep {
+  width: 1px;
+  height: 1rem;
+  background-color: var(--border);
+  flex-shrink: 0;
+}
+
+.page-hero-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.page-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.page-hero-closed-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero.is-animating .page-hero-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .page-hero-crumb-link,
+  .page-hero-btn,
+  .page-hero-btn .th-arrow {
+    transition: none !important;
+  }
+
+  .page-hero-btn:hover .th-arrow {
+    transform: none !important;
+  }
+}
+

@@ -1,5 +1,5 @@
 // Photos with people must show Saudi/Gulf Arab people only.
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CONFIG, ProjectItem } from '../../data/tech-house.data';
 import { RevealDirective } from '../../directives/reveal.directive';
@@ -7,6 +7,8 @@ import { RevealDirective } from '../../directives/reveal.directive';
 @Component({
   selector: 'app-work-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './work-card.css',
   imports: [RouterLink, RevealDirective],
   host: {
     class: 'block',

@@ -1,0 +1,149 @@
+/* 6. Services Section & Bento Grid */
+.srv-catalog-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-soft);
+  padding: 4rem 0 5rem;
+}
+
+@media (max-width: 639px) {
+  .srv-catalog-section {
+    padding: 3rem 0 3.5rem;
+  }
+}
+
+.srv-catalog-hex {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24rem;
+  height: 22rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0L56 16.17V48.5L28 64.67L0 48.5V16.17ZM28 64.67V97' fill='none' stroke='%23E6E6E6' stroke-opacity='0.6' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-size: 3.5rem 6.0625rem;
+  -webkit-mask-image: radial-gradient(circle at top left, #000000, transparent 70%);
+  mask-image: radial-gradient(circle at top left, #000000, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes srv-panel-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.srv-catalog-panel {
+  min-height: 24rem;
+  transition: opacity 200ms ease;
+}
+
+.srv-catalog-panel.is-fading-out {
+  opacity: 0;
+}
+
+.srv-catalog-panel.is-fading-in {
+  animation: srv-panel-fade-in 250ms ease forwards;
+}
+
+.srv-group.has-top-gap {
+  margin-top: 4rem;
+}
+
+@media (max-width: 639px) {
+  .srv-group.has-top-gap {
+    margin-top: 3rem;
+  }
+}
+
+.srv-group-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.srv-group-title {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .srv-group-title {
+    font-size: 1.75rem;
+  }
+}
+
+/* Bento Grid Layout (Services Page: 12-column grid, zero orphan cards) */
+.srv-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.srv-bento-item {
+  display: flex;
+  min-width: 0;
+}
+
+.srv-span-4 {
+  grid-column: span 4;
+}
+
+.srv-span-6 {
+  grid-column: span 6;
+}
+
+.srv-bento-featured {
+  grid-column: span 5;
+  grid-row: 1 / span 3;
+}
+
+.srv-bento-tech-row {
+  grid-column: span 7;
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .srv-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .srv-span-4,
+  .srv-span-6,
+  .srv-bento-tech-row {
+    grid-column: span 1;
+  }
+
+  .srv-bento-grid.is-marketing > .srv-bento-item:last-child,
+  .srv-bento-grid.is-tech > .srv-bento-item.srv-bento-featured,
+  .srv-bento-grid.is-tech > .srv-bento-item:last-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .srv-bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+
+  .srv-span-4,
+  .srv-span-6,
+  .srv-bento-featured,
+  .srv-bento-tech-row {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+}
+

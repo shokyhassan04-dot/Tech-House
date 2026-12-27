@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   inject,
   signal,
@@ -16,6 +17,8 @@ import { EditorialSectionHeaderComponent } from '../editorial-section-header/edi
 @Component({
   selector: 'app-benefits-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './benefits-section.css',
   imports: [EditorialSectionHeaderComponent],
   template: `
     <section

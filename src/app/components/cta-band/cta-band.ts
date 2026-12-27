@@ -4,6 +4,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  ViewEncapsulation,
   afterNextRender,
   inject,
   input,
@@ -34,6 +35,8 @@ export interface CtaBandSecondaryButton {
 @Component({
   selector: 'app-cta-band',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './cta-band.css',
   imports: [RouterLink, RevealDirective],
   template: `
     <section

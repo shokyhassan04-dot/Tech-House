@@ -1,0 +1,297 @@
+/* CTA Band (H11 & inner page closing CTA) */
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 2rem;
+}
+
+.cta-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cta-layer-base {
+  z-index: 0;
+  background: linear-gradient(135deg, #F23A33 0%, #ED2924 45%, #B91C18 100%);
+}
+
+.cta-layer-glow {
+  z-index: 1;
+}
+
+.cta-glow-tr {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  top: -14rem;
+  right: -8rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 65%);
+}
+
+.cta-glow-bl {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  bottom: -12rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.28), transparent 65%);
+}
+
+.cta-layer-hex {
+  z-index: 2;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, transparent 0%, transparent 35%, #000000 100%);
+  mask-image: radial-gradient(ellipse 55% 70% at 50% 50%, transparent 0%, transparent 35%, #000000 100%);
+}
+
+.cta-layer-hex::before {
+  content: '';
+  position: absolute;
+  inset: 0 -4.5rem 0 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='124' viewBox='0 0 72 124'%3E%3Cpath d='M36 0L72 20.67V62L36 82.67L0 62V20.67ZM36 82.67V124' fill='none' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 4.5rem 7.75rem;
+  animation: cta-hex-drift 40s linear infinite;
+}
+
+@keyframes cta-hex-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(4.5rem, 0, 0);
+  }
+}
+
+/* Pause infinite decorative animations while off-screen */
+.is-offscreen .stage-float,
+.is-offscreen .th-marquee-track,
+.is-offscreen .clients-marquee-track,
+.cta-band.is-offscreen .cta-layer-hex::before,
+.cta-band.is-offscreen .cta-node-ring {
+  animation-play-state: paused !important;
+}
+
+.cta-layer-dots {
+  z-index: 3;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.2px, transparent 1.4px);
+  background-size: 1.75rem 1.75rem;
+  -webkit-mask-image:
+    radial-gradient(ellipse 55% 70% at 50% 50%, transparent 0%, transparent 35%, #000000 100%),
+    linear-gradient(to top, #000000, transparent 70%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 55% 70% at 50% 50%, transparent 0%, transparent 35%, #000000 100%),
+    linear-gradient(to top, #000000, transparent 70%);
+  mask-composite: intersect;
+}
+
+/* House Watermark (behind circuit art, hidden <1024px) */
+.cta-house-watermark {
+  position: absolute;
+  top: 50%;
+  right: 6%;
+  width: 26rem;
+  height: auto;
+  transform: translateY(-50%) rotate(-6deg);
+  z-index: 4;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .cta-house-watermark {
+    display: none;
+  }
+}
+
+/* Circuit Art */
+.cta-circuit {
+  position: absolute;
+  width: min(22rem, 28%);
+  height: auto;
+  pointer-events: none;
+}
+
+.cta-circuit-left {
+  left: -2rem;
+  bottom: -1rem;
+  z-index: 5;
+}
+
+.cta-circuit-right {
+  right: -2rem;
+  top: -1rem;
+  transform: scale(-1, -1);
+  z-index: 6;
+}
+
+@media (max-width: 639px) {
+  .cta-circuit-left {
+    width: 9rem;
+    left: -1.5rem;
+    bottom: -0.75rem;
+  }
+  .cta-circuit-right {
+    display: none;
+  }
+}
+
+/* Foreground content stays clear above all pattern layers */
+.cta-content {
+  z-index: 10;
+}
+
+.cta-content h2,
+.cta-content p {
+  color: #ffffff;
+}
+
+/* Circuit Draw-in & Pulse Motion */
+.cta-trace {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.cta-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+}
+
+.cta-node-ring {
+  opacity: 0.35;
+}
+
+.cta-band.is-drawn .cta-trace-thin {
+  animation: cta-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 100ms forwards;
+}
+
+.cta-band.is-drawn .cta-trace-1 {
+  animation: cta-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 0ms forwards;
+}
+
+.cta-band.is-drawn .cta-trace-2 {
+  animation: cta-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms forwards;
+}
+
+.cta-band.is-drawn .cta-trace-3 {
+  animation: cta-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+}
+
+.cta-band.is-drawn .cta-node-1 {
+  animation: cta-node-scale 400ms cubic-bezier(0.22, 1, 0.36, 1) 1150ms both;
+}
+
+.cta-band.is-drawn .cta-node-2 {
+  animation: cta-node-scale 400ms cubic-bezier(0.22, 1, 0.36, 1) 1300ms both;
+}
+
+.cta-band.is-drawn .cta-node-3 {
+  animation: cta-node-scale 400ms cubic-bezier(0.22, 1, 0.36, 1) 1450ms both;
+}
+
+.cta-band.is-drawn .cta-node-ring-1 {
+  animation: cta-node-pulse 3.5s ease-in-out 1.6s infinite;
+}
+
+.cta-band.is-drawn .cta-node-ring-2 {
+  animation: cta-node-pulse 3.5s ease-in-out 2.4s infinite;
+}
+
+.cta-band.is-drawn .cta-node-ring-3 {
+  animation: cta-node-pulse 3.5s ease-in-out 3.2s infinite;
+}
+
+@keyframes cta-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cta-node-scale {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes cta-node-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* CTA Buttons */
+.cta-btn-primary {
+  background-color: #ffffff;
+  color: var(--brand);
+  font-weight: 700;
+  border: 1.5px solid transparent;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cta-btn-primary:hover {
+  background-color: var(--bg-soft);
+  color: var(--brand);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.cta-btn-secondary,
+.cta-btn-whatsapp {
+  color: #ffffff;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.cta-btn-secondary:hover,
+.cta-btn-whatsapp:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+}
+
+.cta-btn-primary:focus-visible,
+.cta-btn-secondary:focus-visible,
+.cta-btn-whatsapp:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-layer-hex {
+    animation: none !important;
+  }
+  .cta-trace {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .cta-node {
+    transform: scale(1) !important;
+    animation: none !important;
+  }
+  .cta-node-ring {
+    opacity: 0.35 !important;
+    animation: none !important;
+  }
+  .cta-btn-primary,
+  .cta-btn-secondary,
+  .cta-btn-whatsapp {
+    transition: none !important;
+  }
+  .cta-btn-primary:hover {
+    transform: none !important;
+  }
+}
+

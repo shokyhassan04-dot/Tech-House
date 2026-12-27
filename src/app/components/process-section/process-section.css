@@ -1,0 +1,416 @@
+/* ============================================================================
+   Section B: كيف نعمل (Progress Rail + Interactive Steps)
+   ============================================================================ */
+.process-rail-wrap {
+  position: relative;
+}
+
+.process-rail-desktop {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.process-rail-track-bg {
+  position: absolute;
+  top: 0;
+  right: 7px;
+  left: 0;
+  height: 2px;
+  background-color: var(--border);
+}
+
+.process-rail-track-fill {
+  position: absolute;
+  top: 0;
+  right: 7px;
+  width: calc(75% + 1.5rem);
+  height: 2px;
+  background-color: var(--brand);
+  transform-origin: right center;
+  transform: scaleX(0);
+}
+
+.process-rail-track-fill.is-drawing {
+  transition: transform 2400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-rail-track-fill.is-active {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-rail-tablet {
+  display: none;
+}
+
+.process-rail-phone {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .process-rail-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .process-rail-tablet {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 0;
+    width: calc(200% + 2rem);
+    height: 2px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .process-rail-tablet-bg {
+    position: absolute;
+    top: 0;
+    right: 7px;
+    left: 0;
+    height: 2px;
+    background-color: var(--border);
+  }
+
+  .process-rail-tablet-fill {
+    position: absolute;
+    top: 0;
+    right: 7px;
+    width: calc(50% + 1rem);
+    height: 2px;
+    background-color: var(--brand);
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+
+  .process-rail-tablet-tail {
+    position: absolute;
+    top: 0;
+    right: calc(50% + 1rem + 7px);
+    left: 0;
+    height: 2px;
+    background-color: var(--brand);
+    transform-origin: right center;
+    transform: scaleX(0);
+  }
+
+  .process-rail-tablet-fill.is-drawing,
+  .process-rail-tablet-tail.is-drawing {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-rail-tablet-fill.is-active,
+  .process-rail-tablet-tail.is-active {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (max-width: 639px) {
+  .process-rail-phone {
+    display: block;
+    position: absolute;
+    top: calc(0.55rem + 7px);
+    right: 6px;
+    width: 2px;
+    height: calc(100% + 2.25rem);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .process-rail-phone.is-last {
+    height: calc(100% - 0.55rem - 7px);
+  }
+
+  .process-rail-phone-bg {
+    position: absolute;
+    inset: 0;
+    background-color: var(--border);
+  }
+
+  .process-rail-phone-fill {
+    position: absolute;
+    inset: 0;
+    background-color: var(--brand);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .process-rail-phone-fill.is-drawing {
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .process-rail-phone-fill.is-active {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.process-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 3rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .process-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.25rem;
+  }
+}
+
+.process-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(14px + 1.25rem);
+  cursor: pointer;
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .process-step {
+    padding-top: 0;
+    padding-right: 2.25rem;
+  }
+}
+
+.process-step:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 6px;
+}
+
+.process-node {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  border: 2px solid var(--border);
+  background-color: var(--bg);
+  z-index: 2;
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+
+@media (max-width: 639px) {
+  .process-node {
+    top: 0.55rem;
+    right: 0;
+  }
+}
+
+.process-step.is-node-reached .process-node,
+.process-step.is-step-active .process-node {
+  border-color: var(--brand);
+  background-color: var(--brand);
+}
+
+@keyframes process-node-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.process-step.is-node-popping .process-node {
+  animation: process-node-pop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-step-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+html.js .process-grid:not(.is-reduced) .process-step:not(.is-step-revealed) .process-step-inner {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+html.js .process-grid:not(.is-reduced) .process-step-inner {
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .process-grid:not(.is-reduced) .process-step.is-step-revealed .process-step-inner {
+  opacity: 1;
+  transform: none;
+}
+
+.process-num-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  min-height: 3.5rem;
+}
+
+@media (max-width: 639px) {
+  .process-num-wrap {
+    min-height: 3rem;
+  }
+}
+
+.process-ghost-num {
+  position: absolute;
+  top: -0.5rem;
+  inset-inline-start: 1rem;
+  font-size: 7rem;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: -webkit-text-stroke-color 300ms ease, opacity 300ms ease;
+}
+
+.process-step.is-step-active .process-ghost-num {
+  color: transparent;
+  -webkit-text-stroke-color: rgba(237, 41, 36, 0.4);
+}
+
+@media (max-width: 639px) {
+  .process-ghost-num {
+    display: none;
+  }
+}
+
+.process-big-num {
+  position: relative;
+  z-index: 1;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brand);
+  display: inline-block;
+  transform-origin: right center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 639px) {
+  .process-big-num {
+    font-size: 3rem;
+  }
+}
+
+.process-step.is-step-active .process-big-num {
+  transform: scale(1.08);
+}
+
+.process-title {
+  margin-top: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  position: relative;
+  z-index: 1;
+}
+
+.process-desc {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.9;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.process-chip-wrap {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.process-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+.process-chip-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--brand);
+  flex-shrink: 0;
+}
+
+.process-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.process-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.process-btn-primary,
+.process-btn-outline {
+  height: 3rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+.process-btn-outline {
+  border: 1.5px solid var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-step-inner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .process-step.is-node-popping .process-node {
+    animation: none !important;
+    transform: none !important;
+  }
+  .process-step.is-step-active .process-big-num {
+    transform: none !important;
+  }
+  .process-rail-track-fill,
+  .process-rail-tablet-fill,
+  .process-rail-tablet-tail,
+  .process-rail-phone-fill {
+    transition: none !important;
+  }
+}
+

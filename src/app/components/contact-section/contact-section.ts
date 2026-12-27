@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ViewEncapsulation,
   computed,
   inject,
   signal,
@@ -44,6 +45,8 @@ function validSaudiPhone(control: AbstractControl<string>): ValidationErrors | n
 @Component({
   selector: 'app-contact-section',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  styleUrl: './contact-section.css',
   imports: [ReactiveFormsModule, RevealDirective, SectionHeadingComponent],
   template: `
     <section class="th-section">
